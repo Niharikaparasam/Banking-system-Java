@@ -1,0 +1,18 @@
+<h2>Check Balance</h2>
+<form id="balanceForm">
+  Account Number: <input type="text" name="accNum"><br>
+  PIN: <input type="password" name="pin"><br>
+  <button type="submit">Check Balance</button>
+</form>
+<p id="result"></p>
+
+<script>
+  document.getElementById("balanceForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    const params = new URLSearchParams(formData);
+
+    const resp = await fetch("/balance", { method: "POST", body: params });
+    document.getElementById("result").innerText = await resp.text();
+  });
+</script>
